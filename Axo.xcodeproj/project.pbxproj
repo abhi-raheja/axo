@@ -1,0 +1,500 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		APP001 /* AxoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC001; };
+		APP002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC002; };
+		APP003 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC003; };
+		CORE001 /* GlobalKeyboardMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC004; };
+		CORE002 /* TextBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC005; };
+		CORE003 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC006; };
+		CORE004 /* SelfCriticalPatternDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC007; };
+		CORE005 /* PatternLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC008; };
+		CORE006 /* DetectionResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC009; };
+		CORE009 /* ReframeLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC021; };
+		UI001 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC012; };
+		UI002 /* BubblePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC013; };
+		UI003 /* BubbleContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC014; };
+		UI004 /* BubbleAnimationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC015; };
+		UI005 /* ReframeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC016; };
+		UI006 /* SuggestionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC017; };
+		UI007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC018; };
+		MODEL001 /* DetectedPhrase.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC019; };
+		MODEL002 /* ReframeSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC020; };
+		RES001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = RES001F; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		PRODUCT001 /* Axo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Axo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		SRC001 /* AxoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AxoApp.swift; sourceTree = "<group>"; };
+		SRC002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		SRC003 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		SRC004 /* GlobalKeyboardMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalKeyboardMonitor.swift; sourceTree = "<group>"; };
+		SRC005 /* TextBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextBuffer.swift; sourceTree = "<group>"; };
+		SRC006 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
+		SRC007 /* SelfCriticalPatternDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfCriticalPatternDetector.swift; sourceTree = "<group>"; };
+		SRC008 /* PatternLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternLibrary.swift; sourceTree = "<group>"; };
+		SRC009 /* DetectionResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionResult.swift; sourceTree = "<group>"; };
+		SRC021 /* ReframeLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReframeLibrary.swift; sourceTree = "<group>"; };
+		SRC012 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		SRC013 /* BubblePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubblePanel.swift; sourceTree = "<group>"; };
+		SRC014 /* BubbleContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleContentView.swift; sourceTree = "<group>"; };
+		SRC015 /* BubbleAnimationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleAnimationController.swift; sourceTree = "<group>"; };
+		SRC016 /* ReframeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReframeView.swift; sourceTree = "<group>"; };
+		SRC017 /* SuggestionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionCard.swift; sourceTree = "<group>"; };
+		SRC018 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		SRC019 /* DetectedPhrase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectedPhrase.swift; sourceTree = "<group>"; };
+		SRC020 /* ReframeSuggestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReframeSuggestion.swift; sourceTree = "<group>"; };
+		RES001F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		INFO001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		ENT001 /* Axo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Axo.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FRMWK001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		ROOT001 = {
+			isa = PBXGroup;
+			children = (
+				GRP001 /* Axo */,
+				GRP_PRODUCTS /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		GRP_PRODUCTS /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				PRODUCT001 /* Axo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		GRP001 /* Axo */ = {
+			isa = PBXGroup;
+			children = (
+				GRP_APP /* App */,
+				GRP_CORE /* Core */,
+				GRP_UI /* UI */,
+				GRP_MODELS /* Models */,
+				GRP_RESOURCES /* Resources */,
+				INFO001 /* Info.plist */,
+				ENT001 /* Axo.entitlements */,
+			);
+			path = Axo;
+			sourceTree = "<group>";
+		};
+		GRP_APP /* App */ = {
+			isa = PBXGroup;
+			children = (
+				SRC001 /* AxoApp.swift */,
+				SRC002 /* AppDelegate.swift */,
+				SRC003 /* AppState.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		GRP_CORE /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				GRP_KEYBOARD /* KeyboardMonitor */,
+				GRP_PATTERN /* PatternDetection */,
+				GRP_REFRAMES /* Reframes */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		GRP_KEYBOARD /* KeyboardMonitor */ = {
+			isa = PBXGroup;
+			children = (
+				SRC004 /* GlobalKeyboardMonitor.swift */,
+				SRC005 /* TextBuffer.swift */,
+				SRC006 /* PermissionManager.swift */,
+			);
+			path = KeyboardMonitor;
+			sourceTree = "<group>";
+		};
+		GRP_PATTERN /* PatternDetection */ = {
+			isa = PBXGroup;
+			children = (
+				SRC007 /* SelfCriticalPatternDetector.swift */,
+				SRC008 /* PatternLibrary.swift */,
+				SRC009 /* DetectionResult.swift */,
+			);
+			path = PatternDetection;
+			sourceTree = "<group>";
+		};
+		GRP_REFRAMES /* Reframes */ = {
+			isa = PBXGroup;
+			children = (
+				SRC021 /* ReframeLibrary.swift */,
+			);
+			path = Reframes;
+			sourceTree = "<group>";
+		};
+		GRP_UI /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				GRP_MENUBAR /* MenuBar */,
+				GRP_BUBBLE /* FloatingBubble */,
+				GRP_REFRAME /* ReframeSheet */,
+				GRP_SETTINGS /* Settings */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		GRP_MENUBAR /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				SRC012 /* MenuBarView.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		GRP_BUBBLE /* FloatingBubble */ = {
+			isa = PBXGroup;
+			children = (
+				SRC013 /* BubblePanel.swift */,
+				SRC014 /* BubbleContentView.swift */,
+				SRC015 /* BubbleAnimationController.swift */,
+			);
+			path = FloatingBubble;
+			sourceTree = "<group>";
+		};
+		GRP_REFRAME /* ReframeSheet */ = {
+			isa = PBXGroup;
+			children = (
+				SRC016 /* ReframeView.swift */,
+				SRC017 /* SuggestionCard.swift */,
+			);
+			path = ReframeSheet;
+			sourceTree = "<group>";
+		};
+		GRP_SETTINGS /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				SRC018 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		GRP_MODELS /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				SRC019 /* DetectedPhrase.swift */,
+				SRC020 /* ReframeSuggestion.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		GRP_RESOURCES /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				RES001F /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		TARGET001 /* Axo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CONFIGLIST001 /* Build configuration list for PBXNativeTarget "Axo" */;
+			buildPhases = (
+				SOURCES001 /* Sources */,
+				FRMWK001 /* Frameworks */,
+				RESOURCES001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Axo;
+			productName = Axo;
+			productReference = PRODUCT001 /* Axo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PROJECT001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					TARGET001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = CONFIGLIST002 /* Build configuration list for PBXProject "Axo" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = ROOT001;
+			productRefGroup = GRP_PRODUCTS /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				TARGET001 /* Axo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RESOURCES001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				RES001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		SOURCES001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				APP001 /* AxoApp.swift in Sources */,
+				APP002 /* AppDelegate.swift in Sources */,
+				APP003 /* AppState.swift in Sources */,
+				CORE001 /* GlobalKeyboardMonitor.swift in Sources */,
+				CORE002 /* TextBuffer.swift in Sources */,
+				CORE003 /* PermissionManager.swift in Sources */,
+				CORE004 /* SelfCriticalPatternDetector.swift in Sources */,
+				CORE005 /* PatternLibrary.swift in Sources */,
+				CORE006 /* DetectionResult.swift in Sources */,
+				CORE009 /* ReframeLibrary.swift in Sources */,
+				UI001 /* MenuBarView.swift in Sources */,
+				UI002 /* BubblePanel.swift in Sources */,
+				UI003 /* BubbleContentView.swift in Sources */,
+				UI004 /* BubbleAnimationController.swift in Sources */,
+				UI005 /* ReframeView.swift in Sources */,
+				UI006 /* SuggestionCard.swift in Sources */,
+				UI007 /* SettingsView.swift in Sources */,
+				MODEL001 /* DetectedPhrase.swift in Sources */,
+				MODEL002 /* ReframeSuggestion.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		CONFIG_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		CONFIG_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		CONFIG_TARGET_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Axo/Axo.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Axo/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.axo.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CONFIG_TARGET_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Axo/Axo.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Axo/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.axo.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CONFIGLIST001 /* Build configuration list for PBXNativeTarget "Axo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CONFIG_TARGET_DEBUG /* Debug */,
+				CONFIG_TARGET_RELEASE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CONFIGLIST002 /* Build configuration list for PBXProject "Axo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CONFIG_DEBUG /* Debug */,
+				CONFIG_RELEASE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = PROJECT001 /* Project object */;
+}
