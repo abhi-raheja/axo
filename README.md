@@ -5,9 +5,10 @@ A privacy-first macOS menu bar app that monitors typing, detects self-critical l
 ## Features
 
 - **Privacy-First Design**: All text monitoring and pattern detection happens 100% locally on your device
-- **Gentle Intervention**: Non-intrusive floating bubble appears near cursor when self-critical language is detected
-- **Smart Detection**: Uses regex patterns + Apple NLP sentiment analysis for accurate detection
-- **AI-Powered Reframing**: Optional Claude API integration for compassionate reframe suggestions
+- **Gentle Intervention**: Non-intrusive floating indicator appears near cursor when self-critical language is detected
+- **Smart Detection**: Uses hand-crafted regex patterns + Apple NLP sentiment analysis for accurate detection
+- **Built-in Reframes**: Local library of compassionate reframe suggestions - works offline, no API needed
+- **Optional AI Enhancement**: Claude API integration available for personalized AI-powered suggestions
 - **Menu Bar Only**: Runs quietly in your menu bar without a dock icon
 
 ## Requirements
@@ -45,11 +46,15 @@ Axo detects self-critical language patterns including:
 4. Click "Dismiss" to close the bubble
 5. If ignored, the bubble fades after 8 seconds
 
-### AI Reframe Suggestions
+### Reframe Suggestions
+By default, Axo uses its built-in library of compassionate reframe suggestions. No API key is required for basic functionality.
+
+#### Optional: AI-Powered Suggestions
+For personalized AI-generated reframes:
 1. Open Settings from the menu bar
 2. Go to the API tab
 3. Enter your Anthropic API key
-4. When detected, click "Help me" to get AI-powered suggestions
+4. AI suggestions will be available alongside local reframes
 
 ## Privacy
 
@@ -68,15 +73,20 @@ Axo/
 │   └── AppState.swift          # Observable state manager
 │
 ├── Core/
+│   ├── Debug.swift             # Conditional debug logging
 │   ├── KeyboardMonitor/
 │   │   ├── GlobalKeyboardMonitor.swift
 │   │   ├── TextBuffer.swift
-│   │   └── PermissionManager.swift
+│   │   ├── PermissionManager.swift
+│   │   └── CaretPositionHelper.swift
 │   │
 │   ├── PatternDetection/
 │   │   ├── SelfCriticalPatternDetector.swift
 │   │   ├── PatternLibrary.swift
 │   │   └── DetectionResult.swift
+│   │
+│   ├── Reframes/
+│   │   └── ReframeLibrary.swift
 │   │
 │   └── Services/
 │       ├── ClaudeAPIService.swift
@@ -84,26 +94,55 @@ Axo/
 │
 ├── UI/
 │   ├── MenuBar/MenuBarView.swift
-│   ├── FloatingBubble/
-│   │   ├── BubblePanel.swift
-│   │   ├── BubbleContentView.swift
-│   │   └── BubbleAnimationController.swift
+│   ├── Indicator/
+│   │   ├── IndicatorPanel.swift
+│   │   ├── IndicatorContentView.swift
+│   │   └── IndicatorController.swift
 │   ├── ReframeSheet/
 │   │   ├── ReframeView.swift
 │   │   └── SuggestionCard.swift
 │   └── Settings/SettingsView.swift
 │
-└── Models/
-    ├── DetectedPhrase.swift
-    └── ReframeSuggestion.swift
+├── Models/
+│   ├── DetectedPhrase.swift
+│   └── ReframeSuggestion.swift
+│
+└── Resources/
+    └── Assets.xcassets
+
+AxoTests/
+├── Core/
+│   ├── TextBufferTests.swift
+│   ├── PatternLibraryTests.swift
+│   ├── ReframeLibraryTests.swift
+│   └── PatternDetectorTests.swift
+└── Integration/
+    └── DetectionPipelineTests.swift
 ```
 
 ## Technical Details
 
 - **Keyboard Monitoring**: Uses CGEventTap with `.listenOnly` option (non-intercepting)
 - **Floating Panel**: NSPanel with `.nonactivatingPanel` style (doesn't steal focus)
-- **Pattern Detection**: Regex + Apple NLP sentiment analysis
-- **API Integration**: Direct Anthropic API calls (no dependencies required)
+- **Pattern Detection**: Hand-crafted regex patterns + Apple NLP sentiment analysis
+- **Local Reframes**: Built-in library of compassionate reframe suggestions
+- **API Integration**: Optional Anthropic Claude API for AI-powered suggestions (stored securely in Keychain)
+
+## Testing
+
+Run tests via command line:
+
+```bash
+./run_tests.sh
+```
+
+Or via Xcode: `Cmd+U` to run all tests.
+
+Test coverage includes:
+- TextBuffer operations and edge cases
+- Pattern matching accuracy (19 categories)
+- Reframe library lookups
+- Detection pipeline integration
 
 ## License
 

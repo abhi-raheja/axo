@@ -4,22 +4,30 @@ import NaturalLanguage
 class SelfCriticalPatternDetector {
     private let patternLibrary = PatternLibrary.shared
     private let sentimentAnalyzer = NLTagger(tagSchemes: [.sentimentScore])
-    private var lastDetectionTime: Date?
+
+    // Per-pattern cooldown: tracks last detection time for each pattern
+    private var patternCooldowns: [String: Date] = [:]
     private let cooldownInterval: TimeInterval = 10.0
 
     func detect(in text: String) -> DetectionResult? {
-        // Cooldown check
-        if let lastTime = lastDetectionTime,
-           Date().timeIntervalSince(lastTime) < cooldownInterval {
-            return nil
-        }
-
         let normalizedText = text.lowercased()
 
         // Find pattern matches using hand-crafted lexicon
         let patternMatches = patternLibrary.findMatches(in: normalizedText)
 
+        Debug.log("Detector", "Checking text (\(normalizedText.count) chars)")
+        Debug.log("Detector", "Found \(patternMatches.count) pattern matches")
+
         guard let bestMatch = patternMatches.first else {
+            return nil
+        }
+
+        Debug.log("Detector", "Best match: '\(bestMatch.matchedText)' (confidence: \(bestMatch.confidence))")
+
+        // Per-pattern cooldown check - same phrase won't re-trigger, but different phrases will
+        if let lastTime = patternCooldowns[bestMatch.reframeKey],
+           Date().timeIntervalSince(lastTime) < cooldownInterval {
+            Debug.log("Detector", "Cooldown active for pattern '\(bestMatch.reframeKey)' - skipping")
             return nil
         }
 
@@ -28,7 +36,9 @@ class SelfCriticalPatternDetector {
         let adjustedConfidence = min(bestMatch.confidence + sentimentBoost, 1.0)
 
         if adjustedConfidence >= 0.8 {
-            lastDetectionTime = Date()
+            // Set cooldown for this specific pattern
+            patternCooldowns[bestMatch.reframeKey] = Date()
+            Debug.log("Detector", "Detection triggered for '\(bestMatch.matchedText)' (pattern: \(bestMatch.reframeKey))")
 
             return DetectionResult(
                 matchedText: bestMatch.matchedText,
@@ -76,7 +86,15 @@ class SelfCriticalPatternDetector {
         }
     }
 
-    func resetCooldown() {
-        lastDetectionTime = nil
+    /// Reset cooldown for a specific pattern (called when user dismisses indicator)
+    func resetCooldown(for reframeKey: String) {
+        patternCooldowns.removeValue(forKey: reframeKey)
+        Debug.log("Detector", "Cooldown reset for pattern '\(reframeKey)'")
+    }
+
+    /// Reset all cooldowns
+    func resetAllCooldowns() {
+        patternCooldowns.removeAll()
+        Debug.log("Detector", "All cooldowns reset")
     }
 }

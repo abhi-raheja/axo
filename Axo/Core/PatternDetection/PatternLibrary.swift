@@ -6,8 +6,15 @@ struct PatternDefinition {
     let baseConfidence: Double
     let reframeKey: String  // Key to look up reframes
 
-    init(pattern: String, category: PatternCategory, reframeKey: String, baseConfidence: Double = 0.85) {
-        self.regex = try! NSRegularExpression(pattern: pattern, options: [.caseInsensitive])
+    init?(pattern: String, category: PatternCategory, reframeKey: String, baseConfidence: Double = 0.85) {
+        do {
+            self.regex = try NSRegularExpression(pattern: pattern, options: [.caseInsensitive])
+        } catch {
+            #if DEBUG
+            assertionFailure("[Axo] Invalid regex pattern '\(pattern)': \(error.localizedDescription)")
+            #endif
+            return nil
+        }
         self.category = category
         self.reframeKey = reframeKey
         self.baseConfidence = baseConfidence
@@ -134,6 +141,7 @@ class PatternLibrary {
     let patterns: [PatternDefinition]
 
     private init() {
+        // Use compactMap to safely filter out any patterns that fail to compile
         patterns = [
             // ============================================
             // SELF-LABELING: "I'm [negative label]"
@@ -1875,7 +1883,7 @@ class PatternLibrary {
                 reframeKey: "cant_breathe",
                 baseConfidence: 0.85
             ),
-        ]
+        ].compactMap { $0 }
     }
 
     // MARK: - Pattern Matching

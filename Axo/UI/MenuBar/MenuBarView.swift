@@ -107,7 +107,7 @@ struct MenuBarView: View {
             .clipShape(RoundedRectangle(cornerRadius: 8))
 
             Button("Reframe this thought") {
-                appState.showingReframeSheet = true
+                AppDelegate.shared?.showReframeWindow()
             }
             .buttonStyle(.borderedProminent)
             .tint(.pink)

@@ -13,38 +13,66 @@
 		CORE001 /* GlobalKeyboardMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC004; };
 		CORE002 /* TextBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC005; };
 		CORE003 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC006; };
+		CORE007 /* CaretPositionHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC025; };
 		CORE004 /* SelfCriticalPatternDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC007; };
 		CORE005 /* PatternLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC008; };
 		CORE006 /* DetectionResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC009; };
 		CORE009 /* ReframeLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC021; };
+		CORE010 /* Debug.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC026; };
+		SVC001 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC027; };
+		SVC002 /* ClaudeAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC028; };
+		SVC003 /* TextReplacementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC029; };
+		SVC004 /* TextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC030; };
 		UI001 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC012; };
-		UI002 /* BubblePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC013; };
-		UI003 /* BubbleContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC014; };
-		UI004 /* BubbleAnimationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC015; };
+		UI002 /* IndicatorPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC022; };
+		UI003 /* IndicatorContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC023; };
+		UI004 /* IndicatorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC024; };
 		UI005 /* ReframeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC016; };
 		UI006 /* SuggestionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC017; };
 		UI007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC018; };
 		MODEL001 /* DetectedPhrase.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC019; };
 		MODEL002 /* ReframeSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC020; };
 		RES001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = RES001F; };
+		TEST001 /* TextBufferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC001; };
+		TEST002 /* PatternLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC002; };
+		TEST003 /* ReframeLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC003; };
+		TEST004 /* PatternDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC004; };
+		TEST005 /* DetectionPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC005; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		PROXY001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PROJECT001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TARGET001;
+			remoteInfo = Axo;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		PRODUCT001 /* Axo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Axo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		PRODUCT002 /* AxoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AxoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		SRC001 /* AxoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AxoApp.swift; sourceTree = "<group>"; };
 		SRC002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		SRC003 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		SRC004 /* GlobalKeyboardMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalKeyboardMonitor.swift; sourceTree = "<group>"; };
 		SRC005 /* TextBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextBuffer.swift; sourceTree = "<group>"; };
 		SRC006 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
+		SRC025 /* CaretPositionHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaretPositionHelper.swift; sourceTree = "<group>"; };
 		SRC007 /* SelfCriticalPatternDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfCriticalPatternDetector.swift; sourceTree = "<group>"; };
 		SRC008 /* PatternLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternLibrary.swift; sourceTree = "<group>"; };
 		SRC009 /* DetectionResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionResult.swift; sourceTree = "<group>"; };
 		SRC021 /* ReframeLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReframeLibrary.swift; sourceTree = "<group>"; };
+		SRC026 /* Debug.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Debug.swift; sourceTree = "<group>"; };
+		SRC027 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
+		SRC028 /* ClaudeAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAPIService.swift; sourceTree = "<group>"; };
+		SRC029 /* TextReplacementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextReplacementService.swift; sourceTree = "<group>"; };
+		SRC030 /* TextContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextContext.swift; sourceTree = "<group>"; };
 		SRC012 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
-		SRC013 /* BubblePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubblePanel.swift; sourceTree = "<group>"; };
-		SRC014 /* BubbleContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleContentView.swift; sourceTree = "<group>"; };
-		SRC015 /* BubbleAnimationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleAnimationController.swift; sourceTree = "<group>"; };
+		SRC022 /* IndicatorPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorPanel.swift; sourceTree = "<group>"; };
+		SRC023 /* IndicatorContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorContentView.swift; sourceTree = "<group>"; };
+		SRC024 /* IndicatorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorController.swift; sourceTree = "<group>"; };
 		SRC016 /* ReframeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReframeView.swift; sourceTree = "<group>"; };
 		SRC017 /* SuggestionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionCard.swift; sourceTree = "<group>"; };
 		SRC018 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -53,10 +81,23 @@
 		RES001F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		INFO001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		ENT001 /* Axo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Axo.entitlements; sourceTree = "<group>"; };
+		TESTSRC001 /* TextBufferTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextBufferTests.swift; sourceTree = "<group>"; };
+		TESTSRC002 /* PatternLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternLibraryTests.swift; sourceTree = "<group>"; };
+		TESTSRC003 /* ReframeLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReframeLibraryTests.swift; sourceTree = "<group>"; };
+		TESTSRC004 /* PatternDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternDetectorTests.swift; sourceTree = "<group>"; };
+		TESTSRC005 /* DetectionPipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionPipelineTests.swift; sourceTree = "<group>"; };
+		TESTINFO001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		FRMWK001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FRMWK002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -70,6 +111,7 @@
 			isa = PBXGroup;
 			children = (
 				GRP001 /* Axo */,
+				GRP_TESTS /* AxoTests */,
 				GRP_PRODUCTS /* Products */,
 			);
 			sourceTree = "<group>";
@@ -78,6 +120,7 @@
 			isa = PBXGroup;
 			children = (
 				PRODUCT001 /* Axo.app */,
+				PRODUCT002 /* AxoTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -109,11 +152,24 @@
 		GRP_CORE /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				SRC026 /* Debug.swift */,
 				GRP_KEYBOARD /* KeyboardMonitor */,
 				GRP_PATTERN /* PatternDetection */,
 				GRP_REFRAMES /* Reframes */,
+				GRP_SERVICES /* Services */,
 			);
 			path = Core;
+			sourceTree = "<group>";
+		};
+		GRP_SERVICES /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				SRC027 /* KeychainService.swift */,
+				SRC028 /* ClaudeAPIService.swift */,
+				SRC029 /* TextReplacementService.swift */,
+				SRC030 /* TextContext.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		GRP_KEYBOARD /* KeyboardMonitor */ = {
@@ -122,6 +178,7 @@
 				SRC004 /* GlobalKeyboardMonitor.swift */,
 				SRC005 /* TextBuffer.swift */,
 				SRC006 /* PermissionManager.swift */,
+				SRC025 /* CaretPositionHelper.swift */,
 			);
 			path = KeyboardMonitor;
 			sourceTree = "<group>";
@@ -148,7 +205,7 @@
 			isa = PBXGroup;
 			children = (
 				GRP_MENUBAR /* MenuBar */,
-				GRP_BUBBLE /* FloatingBubble */,
+				GRP_INDICATOR /* Indicator */,
 				GRP_REFRAME /* ReframeSheet */,
 				GRP_SETTINGS /* Settings */,
 			);
@@ -163,14 +220,14 @@
 			path = MenuBar;
 			sourceTree = "<group>";
 		};
-		GRP_BUBBLE /* FloatingBubble */ = {
+		GRP_INDICATOR /* Indicator */ = {
 			isa = PBXGroup;
 			children = (
-				SRC013 /* BubblePanel.swift */,
-				SRC014 /* BubbleContentView.swift */,
-				SRC015 /* BubbleAnimationController.swift */,
+				SRC022 /* IndicatorPanel.swift */,
+				SRC023 /* IndicatorContentView.swift */,
+				SRC024 /* IndicatorController.swift */,
 			);
-			path = FloatingBubble;
+			path = Indicator;
 			sourceTree = "<group>";
 		};
 		GRP_REFRAME /* ReframeSheet */ = {
@@ -207,6 +264,35 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		GRP_TESTS /* AxoTests */ = {
+			isa = PBXGroup;
+			children = (
+				GRP_TESTS_CORE /* Core */,
+				GRP_TESTS_INTEGRATION /* Integration */,
+				TESTINFO001 /* Info.plist */,
+			);
+			path = AxoTests;
+			sourceTree = "<group>";
+		};
+		GRP_TESTS_CORE /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				TESTSRC001 /* TextBufferTests.swift */,
+				TESTSRC002 /* PatternLibraryTests.swift */,
+				TESTSRC003 /* ReframeLibraryTests.swift */,
+				TESTSRC004 /* PatternDetectorTests.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		GRP_TESTS_INTEGRATION /* Integration */ = {
+			isa = PBXGroup;
+			children = (
+				TESTSRC005 /* DetectionPipelineTests.swift */,
+			);
+			path = Integration;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -227,6 +313,24 @@
 			productReference = PRODUCT001 /* Axo.app */;
 			productType = "com.apple.product-type.application";
 		};
+		TARGET002 /* AxoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CONFIGLIST003 /* Build configuration list for PBXNativeTarget "AxoTests" */;
+			buildPhases = (
+				SOURCES002 /* Sources */,
+				FRMWK002 /* Frameworks */,
+				RESOURCES002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DEPEND001 /* PBXTargetDependency */,
+			);
+			name = AxoTests;
+			productName = AxoTests;
+			productReference = PRODUCT002 /* AxoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -239,6 +343,10 @@
 				TargetAttributes = {
 					TARGET001 = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					TARGET002 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = TARGET001;
 					};
 				};
 			};
@@ -256,6 +364,7 @@
 			projectRoot = "";
 			targets = (
 				TARGET001 /* Axo */,
+				TARGET002 /* AxoTests */,
 			);
 		};
 /* End PBXProject section */
@@ -266,6 +375,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				RES001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RESOURCES002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -282,14 +398,20 @@
 				CORE001 /* GlobalKeyboardMonitor.swift in Sources */,
 				CORE002 /* TextBuffer.swift in Sources */,
 				CORE003 /* PermissionManager.swift in Sources */,
+				CORE007 /* CaretPositionHelper.swift in Sources */,
 				CORE004 /* SelfCriticalPatternDetector.swift in Sources */,
 				CORE005 /* PatternLibrary.swift in Sources */,
 				CORE006 /* DetectionResult.swift in Sources */,
 				CORE009 /* ReframeLibrary.swift in Sources */,
+				CORE010 /* Debug.swift in Sources */,
+				SVC001 /* KeychainService.swift in Sources */,
+				SVC002 /* ClaudeAPIService.swift in Sources */,
+				SVC003 /* TextReplacementService.swift in Sources */,
+				SVC004 /* TextContext.swift in Sources */,
 				UI001 /* MenuBarView.swift in Sources */,
-				UI002 /* BubblePanel.swift in Sources */,
-				UI003 /* BubbleContentView.swift in Sources */,
-				UI004 /* BubbleAnimationController.swift in Sources */,
+				UI002 /* IndicatorPanel.swift in Sources */,
+				UI003 /* IndicatorContentView.swift in Sources */,
+				UI004 /* IndicatorController.swift in Sources */,
 				UI005 /* ReframeView.swift in Sources */,
 				UI006 /* SuggestionCard.swift in Sources */,
 				UI007 /* SettingsView.swift in Sources */,
@@ -298,7 +420,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		SOURCES002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				TEST001 /* TextBufferTests.swift in Sources */,
+				TEST002 /* PatternLibraryTests.swift in Sources */,
+				TEST003 /* ReframeLibraryTests.swift in Sources */,
+				TEST004 /* PatternDetectorTests.swift in Sources */,
+				TEST005 /* DetectionPipelineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DEPEND001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = TARGET001 /* Axo */;
+			targetProxy = PROXY001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		CONFIG_DEBUG /* Debug */ = {
@@ -438,7 +580,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.axo.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -465,11 +607,57 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.axo.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CONFIG_TEST_DEBUG /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AxoTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.axo.AxoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Axo.app/Contents/MacOS/Axo";
+			};
+			name = Debug;
+		};
+		CONFIG_TEST_RELEASE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AxoTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.axo.AxoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Axo.app/Contents/MacOS/Axo";
 			};
 			name = Release;
 		};
@@ -490,6 +678,15 @@
 			buildConfigurations = (
 				CONFIG_DEBUG /* Debug */,
 				CONFIG_RELEASE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CONFIGLIST003 /* Build configuration list for PBXNativeTarget "AxoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CONFIG_TEST_DEBUG /* Debug */,
+				CONFIG_TEST_RELEASE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

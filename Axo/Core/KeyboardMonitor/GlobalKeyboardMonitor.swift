@@ -8,6 +8,10 @@ class GlobalKeyboardMonitor {
     private var textBuffer: TextBuffer
     private var isRunning = false
 
+    // Debounce timer - triggers detection after user stops typing
+    private var debounceTimer: Timer?
+    private let debounceDelay: TimeInterval = 0.3  // 300ms after last keystroke
+
     var onTextBufferUpdate: ((String) -> Void)?
 
     init() {
@@ -15,22 +19,21 @@ class GlobalKeyboardMonitor {
     }
 
     func start() {
-        print("[Axo] GlobalKeyboardMonitor.start() called")
+        Debug.log("Monitor", "start() called")
         guard !isRunning else {
-            print("[Axo] Already running, skipping")
+            Debug.log("Monitor", "Already running, skipping")
             return
         }
 
         let hasPermission = PermissionManager.shared.hasAccessibilityPermission
-        print("[Axo] Has accessibility permission: \(hasPermission)")
+        Debug.log("Monitor", "Has accessibility permission: \(hasPermission)")
 
         guard hasPermission else {
-            print("[Axo] Accessibility permission not granted")
+            Debug.log("Monitor", "Accessibility permission not granted")
             return
         }
 
         let eventMask: CGEventMask = (1 << CGEventType.keyDown.rawValue)
-        print("[Axo] Event mask: \(eventMask)")
 
         let callback: CGEventTapCallBack = { proxy, type, event, refcon in
             guard let refcon = refcon else { return Unmanaged.passRetained(event) }
@@ -38,12 +41,11 @@ class GlobalKeyboardMonitor {
             let monitor = Unmanaged<GlobalKeyboardMonitor>.fromOpaque(refcon).takeUnretainedValue()
 
             if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-                print("[Axo] Event tap was disabled, re-enabling...")
+                Debug.log("Monitor", "Event tap was disabled, re-enabling...")
                 CGEvent.tapEnable(tap: monitor.eventTap!, enable: true)
                 return Unmanaged.passRetained(event)
             }
 
-            print("[Axo] Key event received!")
             monitor.handleKeyEvent(event)
             return Unmanaged.passRetained(event)
         }
@@ -58,30 +60,31 @@ class GlobalKeyboardMonitor {
         )
 
         guard let eventTap = eventTap else {
-            print("[Axo] ERROR: Failed to create event tap - this usually means accessibility permission is not properly granted")
+            Debug.log("Monitor", "ERROR: Failed to create event tap - accessibility permission may not be properly granted")
             return
         }
 
-        print("[Axo] Event tap created successfully")
+        Debug.log("Monitor", "Event tap created successfully")
 
         runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, 0)
 
         guard let runLoopSource = runLoopSource else {
-            print("[Axo] ERROR: Failed to create run loop source")
+            Debug.log("Monitor", "ERROR: Failed to create run loop source")
             return
         }
-
-        print("[Axo] Run loop source created")
 
         CFRunLoopAddSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
         CGEvent.tapEnable(tap: eventTap, enable: true)
 
         isRunning = true
-        print("[Axo] Keyboard monitoring started successfully!")
+        Debug.log("Monitor", "Keyboard monitoring started successfully!")
     }
 
     func stop() {
         guard isRunning else { return }
+
+        debounceTimer?.invalidate()
+        debounceTimer = nil
 
         if let eventTap = eventTap {
             CGEvent.tapEnable(tap: eventTap, enable: false)
@@ -96,7 +99,7 @@ class GlobalKeyboardMonitor {
         isRunning = false
         textBuffer.clear()
 
-        print("Keyboard monitoring stopped")
+        Debug.log("Monitor", "Keyboard monitoring stopped")
     }
 
     private func handleKeyEvent(_ event: CGEvent) {
@@ -113,12 +116,13 @@ class GlobalKeyboardMonitor {
         switch keyCode {
         case UInt16(kVK_Delete):
             textBuffer.removeLastCharacter()
+            scheduleDetection()
         case UInt16(kVK_Return), UInt16(kVK_ANSI_KeypadEnter):
             textBuffer.append(" ")
-            notifyBufferUpdate()
+            triggerDetectionNow()
         case UInt16(kVK_Space):
             textBuffer.append(" ")
-            notifyBufferUpdate()
+            scheduleDetection()
         case UInt16(kVK_Tab):
             textBuffer.append(" ")
         case UInt16(kVK_Escape):
@@ -127,10 +131,35 @@ class GlobalKeyboardMonitor {
             if char.isLetter || char.isNumber || char.isPunctuation || char.isWhitespace {
                 textBuffer.append(String(char))
 
-                if char == " " || char == "." || char == "!" || char == "?" {
-                    notifyBufferUpdate()
+                // Trigger immediately on sentence-ending punctuation
+                if char == "." || char == "!" || char == "?" {
+                    triggerDetectionNow()
+                } else {
+                    // Otherwise use debounce - trigger after user stops typing
+                    scheduleDetection()
                 }
             }
+        }
+    }
+
+    /// Schedule detection with debounce - triggers after user stops typing
+    private func scheduleDetection() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            self.debounceTimer?.invalidate()
+            self.debounceTimer = Timer.scheduledTimer(withTimeInterval: self.debounceDelay, repeats: false) { [weak self] _ in
+                self?.notifyBufferUpdate()
+            }
+        }
+    }
+
+    /// Trigger detection immediately (for Enter, punctuation)
+    private func triggerDetectionNow() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            self.debounceTimer?.invalidate()
+            self.debounceTimer = nil
+            self.notifyBufferUpdate()
         }
     }
 

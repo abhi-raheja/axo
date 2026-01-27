@@ -5,6 +5,9 @@ import ApplicationServices
 class PermissionManager {
     static let shared = PermissionManager()
 
+    // Store timer reference to prevent deallocation during polling
+    private var pollingTimer: Timer?
+
     private init() {}
 
     var hasAccessibilityPermission: Bool {
@@ -31,16 +34,22 @@ class PermissionManager {
         var pollCount = 0
         let maxPolls = 60
 
-        Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] timer in
+        // Cancel any existing timer
+        pollingTimer?.invalidate()
+
+        // Store timer reference to prevent deallocation
+        pollingTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] timer in
             pollCount += 1
 
             if self?.hasAccessibilityPermission == true {
                 timer.invalidate()
+                self?.pollingTimer = nil
                 DispatchQueue.main.async {
                     completion(true)
                 }
             } else if pollCount >= maxPolls {
                 timer.invalidate()
+                self?.pollingTimer = nil
                 DispatchQueue.main.async {
                     completion(false)
                 }
@@ -49,7 +58,11 @@ class PermissionManager {
     }
 
     func openAccessibilitySettings() {
-        let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!
+        // Safe URL creation with fallback
+        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") else {
+            Debug.log("Permission", "Failed to create settings URL")
+            return
+        }
         NSWorkspace.shared.open(url)
     }
 

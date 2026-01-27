@@ -86,14 +86,30 @@ struct ReframeView: View {
 
     private var suggestionsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Try saying it this way:")
+            Text("Click a suggestion to replace your text:")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
             ForEach(appState.reframeSuggestions) { suggestion in
                 SuggestionCard(text: suggestion.text) {
-                    userReframe = suggestion.text
+                    applyReframe(suggestion.text)
                 }
+            }
+        }
+    }
+
+    private func applyReframe(_ reframedText: String) {
+        // Close the window first so it doesn't interfere
+        closeWindow()
+
+        // Small delay to let the window close, then apply replacement
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            // Use the captured context to replace the text
+            TextContext.shared.applyReplacement(with: reframedText)
+
+            // Clean up
+            Task { @MainActor in
+                appState.clearDetection()
             }
         }
     }
@@ -116,21 +132,27 @@ struct ReframeView: View {
     private var footerSection: some View {
         HStack {
             Button("Cancel") {
-                dismiss()
+                closeWindow()
             }
             .keyboardShortcut(.cancelAction)
 
             Spacer()
 
-            Button("Done") {
-                appState.clearDetection()
-                dismiss()
+            Button("Use This") {
+                if !userReframe.isEmpty {
+                    applyReframe(userReframe)
+                }
             }
             .keyboardShortcut(.defaultAction)
             .buttonStyle(.borderedProminent)
             .tint(.pink)
+            .disabled(userReframe.isEmpty)
         }
         .padding()
+    }
+
+    private func closeWindow() {
+        NSApp.keyWindow?.close()
     }
 }
 

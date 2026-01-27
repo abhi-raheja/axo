@@ -3,12 +3,16 @@ import SwiftUI
 
 @MainActor
 class AppDelegate: NSObject, NSApplicationDelegate {
-    private var bubblePanel: BubblePanel?
+    static private(set) var shared: AppDelegate!
+
+    private var indicatorPanel: IndicatorPanel?
     private var keyboardMonitor: GlobalKeyboardMonitor?
     private var patternDetector: SelfCriticalPatternDetector?
+    private var reframeWindow: NSWindow?
 
     nonisolated func applicationDidFinishLaunching(_ notification: Notification) {
         Task { @MainActor in
+            AppDelegate.shared = self
             setupKeyboardMonitoring()
             setupPatternDetection()
         }
@@ -17,27 +21,25 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     nonisolated func applicationWillTerminate(_ notification: Notification) {
         Task { @MainActor in
             keyboardMonitor?.stop()
-            bubblePanel?.close()
+            indicatorPanel?.close()
         }
     }
 
     private func setupKeyboardMonitoring() {
         keyboardMonitor = GlobalKeyboardMonitor()
         keyboardMonitor?.onTextBufferUpdate = { [weak self] buffer in
-            print("[Axo] Buffer updated: \(buffer.suffix(50))")
-            Task { @MainActor in
-                self?.checkForPatterns(in: buffer)
-            }
+            Debug.log("Buffer", "Updated: \(buffer.suffix(50))")
+            // Already on main thread from DispatchQueue.main.async in notifyBufferUpdate
+            self?.checkForPatterns(in: buffer)
         }
 
         if PermissionManager.shared.hasAccessibilityPermission {
-            print("[Axo] Accessibility permission granted, starting monitor...")
+            Debug.log("Accessibility permission granted, starting monitor...")
             keyboardMonitor?.start()
             AppState.shared.isMonitoring = true
             AppState.shared.hasAccessibilityPermission = true
         } else {
-            print("[Axo] No accessibility permission, requesting...")
-            // Request permission on first launch
+            Debug.log("No accessibility permission, requesting...")
             requestAccessibilityPermission()
         }
     }
@@ -48,19 +50,23 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func checkForPatterns(in buffer: String) {
         guard let detector = patternDetector else {
-            print("[Axo] No pattern detector!")
+            Debug.log("No pattern detector!")
             return
         }
 
         if let result = detector.detect(in: buffer) {
-            print("[Axo] Pattern detected: \(result.matchedText) - \(result.category)")
-            showBubble(for: result)
+            Debug.log("Pattern", "Detected: \(result.matchedText) - \(result.category)")
+            showIndicator(for: result)
         }
     }
 
-    func showBubble(for result: DetectionResult) {
-        // Clear the buffer so the same pattern doesn't keep triggering
-        keyboardMonitor?.clearBuffer()
+    func showIndicator(for result: DetectionResult) {
+        // CRITICAL: Capture the text context NOW, before any UI changes
+        // This stores the AXUIElement reference so we can modify the text later
+        TextContext.shared.captureContext(detectedText: result.matchedText)
+
+        // Don't clear buffer here - per-pattern cooldown handles re-triggering
+        // Buffer will be cleared when indicator is dismissed
 
         AppState.shared.currentDetection = DetectedPhrase(
             text: result.matchedText,
@@ -69,22 +75,70 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             reframeKey: result.reframeKey
         )
         AppState.shared.hasRecentDetection = true
+        AppState.shared.isIndicatorVisible = true
 
-        if bubblePanel == nil {
-            bubblePanel = BubblePanel()
+        if indicatorPanel == nil {
+            indicatorPanel = IndicatorPanel()
+            indicatorPanel?.onDismiss = { [weak self] in
+                self?.handleIndicatorDismissed()
+            }
         }
 
-        bubblePanel?.show(near: NSEvent.mouseLocation, with: result)
+        // Try to get caret position (where text is being typed), fall back to mouse cursor
+        let position = CaretPositionHelper.shared.getCaretPosition() ?? NSEvent.mouseLocation
+        Debug.log("UI", "Showing indicator at: \(position) (caret: \(CaretPositionHelper.shared.getCaretPosition() != nil))")
+
+        indicatorPanel?.show(near: position, with: result)
     }
 
-    func dismissBubble() {
-        bubblePanel?.fadeOut()
+    private func handleIndicatorDismissed() {
+        // Clear buffer and reset cooldown when dismissed
+        keyboardMonitor?.clearBuffer()
+        if let detection = AppState.shared.currentDetection {
+            patternDetector?.resetCooldown(for: detection.reframeKey)
+        }
+
         AppState.shared.hasRecentDetection = false
+        AppState.shared.isIndicatorVisible = false
+    }
+
+    func dismissIndicator() {
+        indicatorPanel?.dismiss()
     }
 
     func showReframeSheet() {
         AppState.shared.showingReframeSheet = true
-        bubblePanel?.close()
+        indicatorPanel?.dismiss()
+
+        // Clear buffer when reframe sheet shown
+        keyboardMonitor?.clearBuffer()
+    }
+
+    func showReframeWindow() {
+        indicatorPanel?.dismiss()
+        keyboardMonitor?.clearBuffer()
+
+        // Load suggestions before showing
+        AppState.shared.loadReframeSuggestions()
+
+        if reframeWindow == nil {
+            let reframeView = ReframeView()
+                .environmentObject(AppState.shared)
+
+            reframeWindow = NSWindow(
+                contentRect: NSRect(x: 0, y: 0, width: 400, height: 480),
+                styleMask: [.titled, .closable],
+                backing: .buffered,
+                defer: false
+            )
+            reframeWindow?.title = "Reframe Your Thought"
+            reframeWindow?.contentView = NSHostingView(rootView: reframeView)
+            reframeWindow?.isReleasedWhenClosed = false
+            reframeWindow?.center()
+        }
+
+        reframeWindow?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     func requestAccessibilityPermission() {

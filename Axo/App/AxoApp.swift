@@ -6,7 +6,7 @@ struct AxoApp: App {
     @StateObject private var appState = AppState.shared
 
     init() {
-        print("[Axo] ========== APP STARTING ==========")
+        Debug.log("========== APP STARTING ==========")
     }
 
     var body: some Scene {

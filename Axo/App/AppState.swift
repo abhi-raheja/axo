@@ -11,6 +11,7 @@ class AppState: ObservableObject {
     @Published var currentDetection: DetectedPhrase?
     @Published var showingReframeSheet: Bool = false
     @Published var reframeSuggestions: [ReframeSuggestion] = []
+    @Published var isIndicatorVisible: Bool = false
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -36,6 +37,7 @@ class AppState: ObservableObject {
         hasRecentDetection = false
         currentDetection = nil
         reframeSuggestions = []
+        isIndicatorVisible = false
     }
 
     func loadReframeSuggestions() {
@@ -55,6 +57,6 @@ class AppState: ObservableObject {
 extension Notification.Name {
     static let startMonitoring = Notification.Name("startMonitoring")
     static let stopMonitoring = Notification.Name("stopMonitoring")
-    static let showBubble = Notification.Name("showBubble")
-    static let dismissBubble = Notification.Name("dismissBubble")
+    static let showIndicator = Notification.Name("showIndicator")
+    static let dismissIndicator = Notification.Name("dismissIndicator")
 }
