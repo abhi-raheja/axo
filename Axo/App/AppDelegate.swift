@@ -9,13 +9,42 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var keyboardMonitor: GlobalKeyboardMonitor?
     private var patternDetector: SelfCriticalPatternDetector?
     private var reframeWindow: NSWindow?
+    private var onboardingWindow: NSWindow?
 
     nonisolated func applicationDidFinishLaunching(_ notification: Notification) {
         Task { @MainActor in
             AppDelegate.shared = self
-            setupKeyboardMonitoring()
-            setupPatternDetection()
+
+            if OnboardingManager.shared.hasCompletedOnboarding {
+                setupKeyboardMonitoring()
+                setupPatternDetection()
+            } else {
+                showOnboarding()
+            }
         }
+    }
+
+    private func showOnboarding() {
+        let onboardingView = OnboardingView(onComplete: { [weak self] in
+            self?.onboardingWindow?.close()
+            self?.onboardingWindow = nil
+            self?.setupKeyboardMonitoring()
+            self?.setupPatternDetection()
+        })
+        .environmentObject(AppState.shared)
+
+        onboardingWindow = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 500, height: 450),
+            styleMask: [.titled, .closable],
+            backing: .buffered,
+            defer: false
+        )
+        onboardingWindow?.title = "Welcome to Axo"
+        onboardingWindow?.contentView = NSHostingView(rootView: onboardingView)
+        onboardingWindow?.isReleasedWhenClosed = false
+        onboardingWindow?.center()
+        onboardingWindow?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     nonisolated func applicationWillTerminate(_ notification: Notification) {
@@ -33,15 +62,31 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             self?.checkForPatterns(in: buffer)
         }
 
+        // Set up permission revocation callback
+        PermissionManager.shared.onPermissionRevoked = { [weak self] in
+            Task { @MainActor in
+                self?.handlePermissionRevoked()
+            }
+        }
+
         if PermissionManager.shared.hasAccessibilityPermission {
             Debug.log("Accessibility permission granted, starting monitor...")
             keyboardMonitor?.start()
             AppState.shared.isMonitoring = true
             AppState.shared.hasAccessibilityPermission = true
+            PermissionManager.shared.startRevocationMonitoring()
         } else {
             Debug.log("No accessibility permission, requesting...")
             requestAccessibilityPermission()
         }
+    }
+
+    private func handlePermissionRevoked() {
+        Debug.log("App", "Permission revoked - stopping monitoring")
+        keyboardMonitor?.stop()
+        AppState.shared.isMonitoring = false
+        AppState.shared.hasAccessibilityPermission = false
+        dismissIndicator()
     }
 
     private func setupPatternDetection() {
@@ -81,6 +126,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             indicatorPanel = IndicatorPanel()
             indicatorPanel?.onDismiss = { [weak self] in
                 self?.handleIndicatorDismissed()
+            }
+            indicatorPanel?.onHelpRequested = { [weak self] in
+                self?.showReframeWindow()
             }
         }
 
@@ -148,6 +196,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 if granted {
                     self?.keyboardMonitor?.start()
                     AppState.shared.isMonitoring = true
+                    PermissionManager.shared.startRevocationMonitoring()
                 }
             }
         }

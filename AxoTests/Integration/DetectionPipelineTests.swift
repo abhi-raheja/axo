@@ -223,4 +223,134 @@ final class DetectionPipelineTests: XCTestCase {
             XCTAssertNotNil(result, "Should handle special characters in: \(input)")
         }
     }
+
+    // MARK: - API Integration Tests
+
+    func test_apiKeyNotConfigured_fallsBackToLocalReframes() {
+        // Clear API key
+        KeychainService.shared.deleteAPIKey()
+
+        // Detection should still work
+        let result = detector.detect(in: "i'm so stupid")
+        XCTAssertNotNil(result)
+
+        // Local reframes should be available
+        let reframes = reframeLibrary.getReframes(for: result!)
+        XCTAssertFalse(reframes.isEmpty)
+
+        // API should not be configured
+        XCTAssertFalse(ClaudeAPIService.shared.isConfigured)
+    }
+
+    func test_fullFlow_detectToReframeSuggestions() async {
+        // Clear any existing state
+        await MainActor.run {
+            AppState.shared.clearDetection()
+        }
+
+        // 1. Detect a pattern
+        let detectionResult = detector.detect(in: "i'm such a failure")
+        XCTAssertNotNil(detectionResult)
+
+        // 2. Create a DetectedPhrase from result
+        let detectedPhrase = DetectedPhrase(
+            text: detectionResult!.matchedText,
+            category: detectionResult!.category,
+            confidence: detectionResult!.confidence,
+            reframeKey: detectionResult!.reframeKey
+        )
+
+        // 3. Set as current detection
+        await MainActor.run {
+            AppState.shared.currentDetection = detectedPhrase
+            AppState.shared.loadReframeSuggestions()
+        }
+
+        // 4. Verify suggestions loaded
+        await MainActor.run {
+            XCTAssertFalse(AppState.shared.reframeSuggestions.isEmpty)
+        }
+
+        // 5. Clean up
+        await MainActor.run {
+            AppState.shared.clearDetection()
+        }
+    }
+
+    func test_reframeSuggestion_isAIGeneratedFlag() {
+        // Local suggestions should not be AI-generated
+        let localSuggestion = ReframeSuggestion(text: "local suggestion")
+        XCTAssertFalse(localSuggestion.isAIGenerated)
+
+        // AI suggestions should be flagged
+        let aiSuggestion = ReframeSuggestion(text: "AI suggestion", isAIGenerated: true)
+        XCTAssertTrue(aiSuggestion.isAIGenerated)
+    }
+
+    // MARK: - Permission Flow Tests
+
+    func test_permissionManager_exists() {
+        // Verify PermissionManager is accessible
+        XCTAssertNotNil(PermissionManager.shared)
+    }
+
+    func test_permissionManager_hasRevocationCallback() {
+        var callbackWasSet = false
+
+        PermissionManager.shared.onPermissionRevoked = {
+            callbackWasSet = true
+        }
+
+        // Verify callback can be set
+        XCTAssertNotNil(PermissionManager.shared.onPermissionRevoked)
+
+        // Clean up
+        PermissionManager.shared.onPermissionRevoked = nil
+    }
+
+    // MARK: - Error State Tests
+
+    func test_appState_hasErrorProperty() async {
+        await MainActor.run {
+            // Verify lastError property exists and works
+            AppState.shared.lastError = "Test error"
+            XCTAssertEqual(AppState.shared.lastError, "Test error")
+
+            // Clear detection should also clear error
+            AppState.shared.clearDetection()
+            XCTAssertNil(AppState.shared.lastError)
+        }
+    }
+
+    func test_appState_hasLoadingState() async {
+        await MainActor.run {
+            // Verify loading state exists
+            XCTAssertFalse(AppState.shared.isLoadingReframes)
+
+            // Should be reset on clear
+            AppState.shared.isLoadingReframes = true
+            AppState.shared.clearDetection()
+            XCTAssertFalse(AppState.shared.isLoadingReframes)
+        }
+    }
+
+    // MARK: - Text Context Integration Tests
+
+    func test_textContext_clearsOnReplace() {
+        // Capture some context (may fail without UI but shouldn't crash)
+        TextContext.shared.captureContext(detectedText: "test phrase")
+
+        // Apply replacement (uses fallback without real UI element)
+        _ = TextContext.shared.applyReplacement(with: "replacement")
+
+        // Context should be cleared after replacement
+        XCTAssertFalse(TextContext.shared.hasContext)
+    }
+
+    func test_textContext_manualClear() {
+        TextContext.shared.captureContext(detectedText: "test phrase")
+        TextContext.shared.clearContext()
+
+        XCTAssertFalse(TextContext.shared.hasContext)
+    }
 }

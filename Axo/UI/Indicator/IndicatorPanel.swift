@@ -12,6 +12,7 @@ class IndicatorPanel: NSPanel {
     private var reframeSuggestion: String = ""
 
     var onDismiss: (() -> Void)?
+    var onHelpRequested: (() -> Void)?
 
     override var canBecomeKey: Bool { true }  // Need this for hover to work
     override var canBecomeMain: Bool { false }
@@ -49,6 +50,9 @@ class IndicatorPanel: NSPanel {
             isExpanded: expanded,
             onDismiss: { [weak self] in
                 self?.dismiss()
+            },
+            onHelpRequested: { [weak self] in
+                self?.onHelpRequested?()
             }
         )
 

@@ -5,6 +5,7 @@ struct IndicatorContentView: View {
     var reframeSuggestion: String = ""
     var isExpanded: Bool = false
     var onDismiss: () -> Void = {}
+    var onHelpRequested: () -> Void = {}
 
     var body: some View {
         Group {
@@ -76,6 +77,25 @@ struct IndicatorContentView: View {
                         .fill(Color.green.opacity(0.1))
                 )
                 .fixedSize(horizontal: false, vertical: true)
+
+            // Help me button
+            Button(action: onHelpRequested) {
+                HStack(spacing: 6) {
+                    Image(systemName: "arrow.triangle.2.circlepath")
+                        .font(.system(size: 11, weight: .medium))
+                    Text("Reframe this")
+                        .font(.system(size: 12, weight: .medium))
+                }
+                .foregroundStyle(.white)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
+                .background(
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(Color.pink)
+                )
+            }
+            .buttonStyle(.plain)
         }
         .padding(14)
         .frame(width: 260)
@@ -139,7 +159,8 @@ struct SquiggleShape: Shape {
     IndicatorContentView(
         detectedText: "I'm so stupid",
         reframeSuggestion: "I made a mistake, and that's part of learning.",
-        isExpanded: true
+        isExpanded: true,
+        onHelpRequested: { print("Help requested") }
     )
     .padding()
     .background(.gray.opacity(0.2))

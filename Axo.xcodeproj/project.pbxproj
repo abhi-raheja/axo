@@ -21,7 +21,7 @@
 		CORE010 /* Debug.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC026; };
 		SVC001 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC027; };
 		SVC002 /* ClaudeAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC028; };
-		SVC003 /* TextReplacementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC029; };
+		ONB001 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC031; };
 		SVC004 /* TextContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC030; };
 		UI001 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC012; };
 		UI002 /* IndicatorPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = SRC022; };
@@ -38,6 +38,10 @@
 		TEST003 /* ReframeLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC003; };
 		TEST004 /* PatternDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC004; };
 		TEST005 /* DetectionPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC005; };
+		TEST006 /* ClaudeAPIServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC006; };
+		TEST007 /* KeychainServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC007; };
+		TEST008 /* TextContextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC008; };
+		TEST009 /* PermissionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TESTSRC009; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -67,7 +71,7 @@
 		SRC026 /* Debug.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Debug.swift; sourceTree = "<group>"; };
 		SRC027 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
 		SRC028 /* ClaudeAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAPIService.swift; sourceTree = "<group>"; };
-		SRC029 /* TextReplacementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextReplacementService.swift; sourceTree = "<group>"; };
+		SRC031 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		SRC030 /* TextContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextContext.swift; sourceTree = "<group>"; };
 		SRC012 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		SRC022 /* IndicatorPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorPanel.swift; sourceTree = "<group>"; };
@@ -86,6 +90,10 @@
 		TESTSRC003 /* ReframeLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReframeLibraryTests.swift; sourceTree = "<group>"; };
 		TESTSRC004 /* PatternDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternDetectorTests.swift; sourceTree = "<group>"; };
 		TESTSRC005 /* DetectionPipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionPipelineTests.swift; sourceTree = "<group>"; };
+		TESTSRC006 /* ClaudeAPIServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAPIServiceTests.swift; sourceTree = "<group>"; };
+		TESTSRC007 /* KeychainServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainServiceTests.swift; sourceTree = "<group>"; };
+		TESTSRC008 /* TextContextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextContextTests.swift; sourceTree = "<group>"; };
+		TESTSRC009 /* PermissionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManagerTests.swift; sourceTree = "<group>"; };
 		TESTINFO001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -166,7 +174,6 @@
 			children = (
 				SRC027 /* KeychainService.swift */,
 				SRC028 /* ClaudeAPIService.swift */,
-				SRC029 /* TextReplacementService.swift */,
 				SRC030 /* TextContext.swift */,
 			);
 			path = Services;
@@ -208,8 +215,17 @@
 				GRP_INDICATOR /* Indicator */,
 				GRP_REFRAME /* ReframeSheet */,
 				GRP_SETTINGS /* Settings */,
+				GRP_ONBOARDING /* Onboarding */,
 			);
 			path = UI;
+			sourceTree = "<group>";
+		};
+		GRP_ONBOARDING /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				SRC031 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
 			sourceTree = "<group>";
 		};
 		GRP_MENUBAR /* MenuBar */ = {
@@ -281,6 +297,10 @@
 				TESTSRC002 /* PatternLibraryTests.swift */,
 				TESTSRC003 /* ReframeLibraryTests.swift */,
 				TESTSRC004 /* PatternDetectorTests.swift */,
+				TESTSRC006 /* ClaudeAPIServiceTests.swift */,
+				TESTSRC007 /* KeychainServiceTests.swift */,
+				TESTSRC008 /* TextContextTests.swift */,
+				TESTSRC009 /* PermissionManagerTests.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -406,8 +426,8 @@
 				CORE010 /* Debug.swift in Sources */,
 				SVC001 /* KeychainService.swift in Sources */,
 				SVC002 /* ClaudeAPIService.swift in Sources */,
-				SVC003 /* TextReplacementService.swift in Sources */,
 				SVC004 /* TextContext.swift in Sources */,
+				ONB001 /* OnboardingView.swift in Sources */,
 				UI001 /* MenuBarView.swift in Sources */,
 				UI002 /* IndicatorPanel.swift in Sources */,
 				UI003 /* IndicatorContentView.swift in Sources */,
@@ -429,6 +449,10 @@
 				TEST003 /* ReframeLibraryTests.swift in Sources */,
 				TEST004 /* PatternDetectorTests.swift in Sources */,
 				TEST005 /* DetectionPipelineTests.swift in Sources */,
+				TEST006 /* ClaudeAPIServiceTests.swift in Sources */,
+				TEST007 /* KeychainServiceTests.swift in Sources */,
+				TEST008 /* TextContextTests.swift in Sources */,
+				TEST009 /* PermissionManagerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

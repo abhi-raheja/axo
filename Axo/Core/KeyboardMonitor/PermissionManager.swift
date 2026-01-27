@@ -7,6 +7,11 @@ class PermissionManager {
 
     // Store timer reference to prevent deallocation during polling
     private var pollingTimer: Timer?
+    private var revocationCheckTimer: Timer?
+    private let revocationCheckInterval: TimeInterval = 30.0  // Check every 30 seconds
+
+    /// Callback when permission is revoked during active monitoring
+    var onPermissionRevoked: (() -> Void)?
 
     private init() {}
 
@@ -85,5 +90,50 @@ class PermissionManager {
         }
 
         return false
+    }
+
+    // MARK: - Permission Revocation Detection
+
+    /// Start monitoring for permission revocation
+    func startRevocationMonitoring() {
+        stopRevocationMonitoring()  // Ensure no duplicate timers
+
+        Debug.log("Permission", "Starting revocation monitoring (interval: \(revocationCheckInterval)s)")
+
+        revocationCheckTimer = Timer.scheduledTimer(withTimeInterval: revocationCheckInterval, repeats: true) { [weak self] _ in
+            self?.checkForRevocation()
+        }
+    }
+
+    /// Stop monitoring for permission revocation
+    func stopRevocationMonitoring() {
+        revocationCheckTimer?.invalidate()
+        revocationCheckTimer = nil
+    }
+
+    private func checkForRevocation() {
+        if !hasAccessibilityPermission {
+            Debug.log("Permission", "Permission revoked - notifying delegates")
+            stopRevocationMonitoring()
+            DispatchQueue.main.async { [weak self] in
+                self?.onPermissionRevoked?()
+                self?.showPermissionRevokedAlert()
+            }
+        }
+    }
+
+    private func showPermissionRevokedAlert() {
+        let alert = NSAlert()
+        alert.messageText = "Accessibility Permission Lost"
+        alert.informativeText = "Axo has lost accessibility permission and can no longer detect self-critical language.\n\nPlease re-grant permission in System Settings to continue using Axo."
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: "Open Settings")
+        alert.addButton(withTitle: "OK")
+
+        let response = alert.runModal()
+
+        if response == .alertFirstButtonReturn {
+            openAccessibilitySettings()
+        }
     }
 }

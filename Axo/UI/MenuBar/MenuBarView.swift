@@ -117,9 +117,7 @@ struct MenuBarView: View {
 
     private var actionsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Button(action: {
-                NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-            }) {
+            Button(action: openSettings) {
                 Label("Settings...", systemImage: "gear")
             }
             .keyboardShortcut(",", modifiers: .command)
@@ -134,6 +132,18 @@ struct MenuBarView: View {
             .keyboardShortcut("q", modifiers: .command)
         }
         .buttonStyle(.plain)
+    }
+
+    private func openSettings() {
+        // For macOS 14+, use the new API
+        if #available(macOS 14.0, *) {
+            NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+        } else {
+            // For macOS 13, use the older preferences window selector
+            NSApp.sendAction(Selector(("showPreferencesWindow:")), to: nil, from: nil)
+        }
+        // Bring app to foreground
+        NSApp.activate(ignoringOtherApps: true)
     }
 }
 
