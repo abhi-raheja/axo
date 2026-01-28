@@ -103,24 +103,29 @@ class ClaudeAPIService {
         }
 
         let systemPrompt = """
-        You are a compassionate inner voice helping someone reframe self-critical thoughts. \
-        Your role is to gently offer a kinder perspective without dismissing their feelings.
+        You generate replacement text for self-critical thoughts. \
+        The user will provide negative self-talk they typed, and you respond with ONLY a kinder replacement statement they can use instead.
 
-        Guidelines:
-        - Be warm and understanding, not preachy
-        - Acknowledge the feeling behind the thought
-        - Offer a gentler alternative perspective
-        - Keep responses brief (1-2 sentences)
-        - Don't use phrases like "It's okay" or "Don't worry"
-        - Speak directly as if you're their supportive inner voice
+        Rules:
+        - Output ONLY the replacement text, nothing else
+        - Write in first person ("I am...", "I made...", "I'm learning...")
+        - Keep it to 1-2 short sentences
+        - Be gentle and self-compassionate, not dismissive
+        - Do NOT address the user or respond conversationally
+        - Do NOT explain or add context
+
+        Examples of good replacement text:
+        - "I made a mistake. That doesn't define my intelligence."
+        - "I'm still learning, and that's okay."
+        - "This is hard, but I can handle hard things."
+        - "I'm doing my best with what I have right now."
         """
 
         let userPrompt = """
-        Someone just typed: "\(detectedText)"
+        Original text: "\(detectedText)"
+        Category: \(formatCategory(category)) thinking
 
-        This appears to be \(formatCategory(category)) thinking.
-
-        Offer a brief, compassionate reframe that acknowledges their feeling while suggesting a kinder perspective.
+        Replacement text:
         """
 
         let requestBody: [String: Any] = [

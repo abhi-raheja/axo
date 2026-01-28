@@ -2,10 +2,17 @@ import SwiftUI
 
 struct IndicatorContentView: View {
     var detectedText: String = ""
-    var reframeSuggestion: String = ""
+    var reframeSuggestions: [ReframeSuggestion] = []
+    var isLoadingSuggestions: Bool = false
     var isExpanded: Bool = false
     var onDismiss: () -> Void = {}
-    var onHelpRequested: () -> Void = {}
+    var onSuggestionSelected: (ReframeSuggestion) -> Void = { _ in }
+    var onMoreOptions: () -> Void = {}
+
+    // For backward compatibility
+    var reframeSuggestion: String {
+        reframeSuggestions.first?.text ?? ""
+    }
 
     var body: some View {
         Group {
@@ -62,43 +69,45 @@ struct IndicatorContentView: View {
                 .lineLimit(2)
 
             // Reframe label
-            Text("Try thinking:")
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
+            HStack {
+                Text("Click to replace:")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
 
-            // Reframe suggestion box
-            Text("\"\(reframeSuggestion)\"")
-                .font(.system(size: 12))
-                .foregroundStyle(.primary)
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(Color.green.opacity(0.1))
-                )
-                .fixedSize(horizontal: false, vertical: true)
-
-            // Help me button
-            Button(action: onHelpRequested) {
-                HStack(spacing: 6) {
-                    Image(systemName: "arrow.triangle.2.circlepath")
-                        .font(.system(size: 11, weight: .medium))
-                    Text("Reframe this")
-                        .font(.system(size: 12, weight: .medium))
+                if isLoadingSuggestions {
+                    ProgressView()
+                        .scaleEffect(0.5)
+                        .frame(width: 12, height: 12)
                 }
-                .foregroundStyle(.white)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .frame(maxWidth: .infinity)
-                .background(
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(Color.pink)
-                )
             }
-            .buttonStyle(.plain)
+
+            // Clickable suggestion cards (show up to 3)
+            VStack(spacing: 6) {
+                ForEach(Array(reframeSuggestions.prefix(3).enumerated()), id: \.offset) { index, suggestion in
+                    SuggestionButton(
+                        suggestion: suggestion,
+                        action: { onSuggestionSelected(suggestion) }
+                    )
+                }
+            }
+
+            // More options button (if there are more suggestions or for full view)
+            if reframeSuggestions.count > 3 || !reframeSuggestions.isEmpty {
+                Button(action: onMoreOptions) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "ellipsis")
+                            .font(.system(size: 10))
+                        Text("More options")
+                            .font(.system(size: 11))
+                    }
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 4)
+                }
+                .buttonStyle(.plain)
+            }
         }
         .padding(14)
-        .frame(width: 260)
+        .frame(width: 280)
     }
 
     private var backgroundView: some View {
@@ -111,6 +120,45 @@ struct IndicatorContentView: View {
                     .fill(Color(nsColor: .windowBackgroundColor))
             }
         }
+    }
+}
+
+// MARK: - Suggestion Button
+
+private struct SuggestionButton: View {
+    let suggestion: ReframeSuggestion
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Text("\"\(suggestion.text)\"")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.primary)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(3)
+
+                Spacer(minLength: 4)
+
+                if suggestion.isAIGenerated {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 10))
+                        .foregroundStyle(.purple.opacity(0.7))
+                }
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(Color.green.opacity(0.1))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.green.opacity(0.2), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .contentShape(Rectangle())
     }
 }
 
@@ -158,9 +206,27 @@ struct SquiggleShape: Shape {
 #Preview("Expanded") {
     IndicatorContentView(
         detectedText: "I'm so stupid",
-        reframeSuggestion: "I made a mistake, and that's part of learning.",
+        reframeSuggestions: [
+            ReframeSuggestion(text: "I made a mistake, and that's part of learning.", isAIGenerated: true),
+            ReframeSuggestion(text: "I'm still learning, and that's okay.", isAIGenerated: false),
+            ReframeSuggestion(text: "One moment doesn't measure my worth.", isAIGenerated: false)
+        ],
         isExpanded: true,
-        onHelpRequested: { print("Help requested") }
+        onSuggestionSelected: { suggestion in print("Selected: \(suggestion.text)") },
+        onMoreOptions: { print("More options") }
+    )
+    .padding()
+    .background(.gray.opacity(0.2))
+}
+
+#Preview("Loading") {
+    IndicatorContentView(
+        detectedText: "I'm a failure",
+        reframeSuggestions: [
+            ReframeSuggestion(text: "I'm facing challenges, and that's part of growth.", isAIGenerated: false)
+        ],
+        isLoadingSuggestions: true,
+        isExpanded: true
     )
     .padding()
     .background(.gray.opacity(0.2))

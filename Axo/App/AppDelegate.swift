@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 @MainActor
@@ -127,19 +128,75 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             indicatorPanel?.onDismiss = { [weak self] in
                 self?.handleIndicatorDismissed()
             }
-            indicatorPanel?.onHelpRequested = { [weak self] in
+            indicatorPanel?.onSuggestionSelected = { [weak self] suggestion in
+                self?.applyReframeInline(suggestion)
+            }
+            indicatorPanel?.onMoreOptions = { [weak self] in
                 self?.showReframeWindow()
             }
         }
+
+        // Load suggestions (will trigger AI fetch if configured)
+        AppState.shared.loadReframeSuggestions()
 
         // Try to get caret position (where text is being typed), fall back to mouse cursor
         let position = CaretPositionHelper.shared.getCaretPosition() ?? NSEvent.mouseLocation
         Debug.log("UI", "Showing indicator at: \(position) (caret: \(CaretPositionHelper.shared.getCaretPosition() != nil))")
 
-        indicatorPanel?.show(near: position, with: result)
+        indicatorPanel?.show(
+            near: position,
+            with: result,
+            suggestions: AppState.shared.reframeSuggestions,
+            isLoading: AppState.shared.isLoadingReframes
+        )
+
+        // Subscribe to suggestion updates
+        setupSuggestionUpdates()
+    }
+
+    private var suggestionUpdateCancellable: AnyCancellable?
+
+    private func setupSuggestionUpdates() {
+        // Use Combine to listen for changes
+        suggestionUpdateCancellable = AppState.shared.$reframeSuggestions
+            .combineLatest(AppState.shared.$isLoadingReframes)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] (suggestions: [ReframeSuggestion], isLoading: Bool) in
+                self?.indicatorPanel?.updateSuggestions(suggestions, isLoading: isLoading)
+            }
+    }
+
+    private func applyReframeInline(_ suggestion: ReframeSuggestion) {
+        Debug.log("App", "Applying reframe inline: \(suggestion.text)")
+
+        // Dismiss indicator first
+        indicatorPanel?.dismiss()
+        keyboardMonitor?.clearBuffer()
+
+        // Apply the text replacement
+        let success = TextContext.shared.applyReplacement(with: suggestion.text)
+
+        if success {
+            Debug.log("App", "Inline reframe applied successfully")
+            AppState.shared.lastError = nil
+        } else {
+            Debug.log("App", "Failed to apply inline reframe")
+            AppState.shared.lastError = "Couldn't replace text. Try copying and pasting manually."
+        }
+
+        // Reset state
+        if let detection = AppState.shared.currentDetection {
+            patternDetector?.resetCooldown(for: detection.reframeKey)
+        }
+        AppState.shared.hasRecentDetection = false
+        AppState.shared.isIndicatorVisible = false
     }
 
     private func handleIndicatorDismissed() {
+        // Cancel suggestion updates subscription
+        suggestionUpdateCancellable?.cancel()
+        suggestionUpdateCancellable = nil
+
         // Clear buffer and reset cooldown when dismissed
         keyboardMonitor?.clearBuffer()
         if let detection = AppState.shared.currentDetection {

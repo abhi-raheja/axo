@@ -9,10 +9,12 @@ class IndicatorPanel: NSPanel {
     private var isExpanded = false
 
     private var detectedText: String = ""
-    private var reframeSuggestion: String = ""
+    private var reframeSuggestions: [ReframeSuggestion] = []
+    private var isLoadingSuggestions: Bool = false
 
     var onDismiss: (() -> Void)?
-    var onHelpRequested: (() -> Void)?
+    var onSuggestionSelected: ((ReframeSuggestion) -> Void)?
+    var onMoreOptions: (() -> Void)?
 
     override var canBecomeKey: Bool { true }  // Need this for hover to work
     override var canBecomeMain: Bool { false }
@@ -46,13 +48,17 @@ class IndicatorPanel: NSPanel {
     private func updateContentView(expanded: Bool) {
         let contentView = IndicatorContentView(
             detectedText: detectedText,
-            reframeSuggestion: reframeSuggestion,
+            reframeSuggestions: reframeSuggestions,
+            isLoadingSuggestions: isLoadingSuggestions,
             isExpanded: expanded,
             onDismiss: { [weak self] in
                 self?.dismiss()
             },
-            onHelpRequested: { [weak self] in
-                self?.onHelpRequested?()
+            onSuggestionSelected: { [weak self] suggestion in
+                self?.onSuggestionSelected?(suggestion)
+            },
+            onMoreOptions: { [weak self] in
+                self?.onMoreOptions?()
             }
         )
 
@@ -122,22 +128,22 @@ class IndicatorPanel: NSPanel {
         }
     }
 
-    func show(near point: NSPoint, with result: DetectionResult) {
+    func show(near point: NSPoint, with result: DetectionResult, suggestions: [ReframeSuggestion], isLoading: Bool) {
         Debug.log("UI", "=== SHOW INDICATOR ===")
         Debug.log("UI", "Position: \(point), Text: '\(result.matchedText)'")
 
         currentResult = result
         isExpanded = true  // Start expanded so it's immediately visible
 
-        // Get reframe suggestion
-        let reframes = ReframeLibrary.shared.getReframes(for: result)
-        reframeSuggestion = reframes.first?.text ?? "Take a moment to reframe this thought."
+        // Store suggestions from AppState
+        reframeSuggestions = suggestions
+        isLoadingSuggestions = isLoading
         detectedText = result.matchedText
 
         updateContentView(expanded: true)  // Start expanded
 
         // Start with expanded size so it's immediately visible
-        setContentSize(NSSize(width: 280, height: 160))
+        setContentSize(NSSize(width: 280, height: 200))
 
         let screenFrame = NSScreen.main?.visibleFrame ?? .zero
         var indicatorOrigin = point
@@ -266,5 +272,42 @@ class IndicatorPanel: NSPanel {
 
     func restartAutoDismiss() {
         animationController?.scheduleAutoDismiss()
+    }
+
+    /// Update suggestions (called when AI suggestions load)
+    func updateSuggestions(_ suggestions: [ReframeSuggestion], isLoading: Bool) {
+        self.reframeSuggestions = suggestions
+        self.isLoadingSuggestions = isLoading
+        updateContentView(expanded: isExpanded)
+
+        // Resize panel if needed to fit new content
+        if isExpanded {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
+                guard let self = self, let hostingView = self.hostingView else { return }
+
+                let fittingSize = hostingView.fittingSize
+                let currentFrame = self.frame
+
+                var newOrigin = currentFrame.origin
+                let newSize = NSSize(
+                    width: max(fittingSize.width + 24, 280),
+                    height: max(fittingSize.height + 16, 160)
+                )
+
+                // Adjust origin if height changed
+                if newSize.height != currentFrame.height {
+                    newOrigin.y = currentFrame.origin.y - (newSize.height - currentFrame.height)
+                }
+
+                // Keep on screen
+                let screenFrame = NSScreen.main?.visibleFrame ?? .zero
+                if newOrigin.y < screenFrame.minY {
+                    newOrigin.y = screenFrame.minY + 10
+                }
+
+                let newFrame = NSRect(origin: newOrigin, size: newSize)
+                self.setFrame(newFrame, display: true)
+            }
+        }
     }
 }
